@@ -458,81 +458,109 @@ class SettingsPageTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'Cache purged successfully.', $this->render( array( 'purged' => '1' ) ) );
 	}
 
+	public function test_the_help_text_shows_while_serving_is_off(): void {
+		$this->connected_via_connect();
+
+		$this->assertStringContainsString( 'When checked, your website will serve', $this->render() );
+	}
+
+	public function test_the_help_text_stays_while_serving_is_on(): void {
+		$this->robots_txt_serving_on();
+		$this->record( self::ROBOTS_FILE, false );
+
+		$this->assertStringContainsString( 'When checked, your website will serve', $this->render() );
+	}
+
 	/**
-	 * @dataProvider robots_txt_states
+	 * @dataProvider robots_txt_serving_states
 	 *
 	 * @param callable(self): void $arrange Puts the site in the state.
-	 * @param string               $status  The notice's data-status.
-	 * @param string               $class   The notice class.
-	 * @param string               $text    The message, unescaped.
 	 */
-	public function test_each_robots_txt_state_shows_its_message( callable $arrange, string $status, string $class, string $text ): void {
+	public function test_serving_the_saved_file_shows_a_message( callable $arrange ): void {
 		$this->robots_txt_serving_on();
 		$arrange( $this );
 
-		$html = $this->render();
+		$this->assertMatchesRegularExpression(
+			'#<h2>robots.txt</h2>\s*<p class="description">Create and maintain your robots.txt in Supertab Connect.</p>\s*<div id="supertab-saved-robots-txt-status" class="notice inline notice-success">\s*<p>\s*Your website is serving the robots.txt saved in the Supertab Connect Merchant Portal.\s*<a #',
+			$this->render()
+		);
+	}
+
+	public function test_the_serving_notice_replaces_the_edit_link(): void {
+		$this->robots_txt_serving_on();
+		$this->record( self::ROBOTS_FILE, false );
+
+		$this->assertStringNotContainsString( 'Edit robots.txt in Supertab Connect', $this->render() );
+	}
+
+	public function test_the_serving_notice_links_to_the_editor(): void {
+		$this->robots_txt_serving_on();
+		$this->settings->save( 'the-key', 'urn:stc:merchant:system:0f8fad5b-d9cb-469f-a165-70867728950e' );
+		$this->record( self::ROBOTS_FILE, false );
 
 		$this->assertMatchesRegularExpression(
-			'#<div id="supertab-saved-robots-txt-status" class="notice inline ' . $class . '" data-status="' . $status . '">\s*<p>' . preg_quote( esc_html( $text ), '#' ) . '</p>#',
-			$html
+			'#<div id="supertab-saved-robots-txt-status"[^>]*>\s*<p>[^<]*<a class="supertab-external-link" href="' . preg_quote( SUPERTAB_CONNECT_DASHBOARD_URL, '#' ) . '/websites/0f8fad5b-d9cb-469f-a165-70867728950e/robots" target="_blank" rel="noopener noreferrer">\s*Go to the robots.txt editor<span class="screen-reader-text"> \(opens in a new tab\)</span><span class="dashicons dashicons-external" aria-hidden="true"></span>\s*</a>#',
+			$this->render()
 		);
 	}
 
 	/**
-	 * @return array<string, array{0: callable(self): void, 1: string, 2: string, 3: string}>
+	 * @return array<string, array{0: callable(self): void}>
 	 */
-	public static function robots_txt_states(): array {
+	public static function robots_txt_serving_states(): array {
 		return array(
-			'serving'           => array(
+			'serving'                             => array(
 				static fn( self $test ) => $test->record( self::ROBOTS_FILE, false ),
-				'serving',
-				'notice-success',
-				'Your website is serving the robots.txt saved in Supertab Connect.',
-			),
-			'not saved'         => array(
-				static fn( self $test ) => $test->record( null, false ),
-				'not_saved',
-				'notice-info',
-				'No robots.txt is saved in Supertab Connect yet, so WordPress is serving its own. Save one in the Supertab Connect Merchant Portal and your website starts serving it within a few minutes.',
-			),
-			'unreachable, copy' => array(
-				static fn( self $test ) => $test->record( self::ROBOTS_FILE, true ),
-				'unreachable_stale',
-				'notice-warning',
-				"Couldn't reach Supertab Connect. Your website is serving the last robots.txt it received.",
-			),
-			'unreachable'       => array(
-				static fn( self $test ) => $test->record( null, true ),
-				'unreachable',
-				'notice-warning',
-				"Couldn't reach Supertab Connect, so WordPress is serving its own robots.txt.",
-			),
-			'physical file'     => array(
-				static function ( self $test ): void {
-					$test->write_physical_robots_txt();
-					$test->record( self::ROBOTS_FILE, false );
-				},
-				'physical_file',
-				'notice-warning',
-				'Your site has a robots.txt file stored on the server, and your website serves that file instead. Remove it to serve the robots.txt saved in Supertab Connect.',
 			),
 			'serving, search engines discouraged' => array(
 				static function ( self $test ): void {
 					update_option( 'blog_public', '0' );
 					$test->record( self::ROBOTS_FILE, false );
 				},
-				'serving',
-				'notice-success',
-				'Your website is serving the robots.txt saved in Supertab Connect.',
+			),
+		);
+	}
+
+	/**
+	 * @dataProvider robots_txt_states_without_a_message
+	 *
+	 * @param callable(self): void $arrange Puts the site in the state.
+	 */
+	public function test_other_robots_txt_states_show_no_message( callable $arrange ): void {
+		$this->robots_txt_serving_on();
+		$arrange( $this );
+
+		$html = $this->render();
+
+		$this->assertStringNotContainsString( 'supertab-saved-robots-txt-status', $html );
+		$this->assertStringContainsString( 'Edit robots.txt in Supertab Connect', $html );
+	}
+
+	/**
+	 * @return array<string, array{0: callable(self): void}>
+	 */
+	public static function robots_txt_states_without_a_message(): array {
+		return array(
+			'not saved'         => array(
+				static fn( self $test ) => $test->record( null, false ),
+			),
+			'unreachable, copy' => array(
+				static fn( self $test ) => $test->record( self::ROBOTS_FILE, true ),
+			),
+			'unreachable'       => array(
+				static fn( self $test ) => $test->record( null, true ),
+			),
+			'physical file'     => array(
+				static function ( self $test ): void {
+					$test->write_physical_robots_txt();
+					$test->record( self::ROBOTS_FILE, false );
+				},
 			),
 			'subdirectory'      => array(
 				static function ( self $test ): void {
 					$test->use_home( 'https://example.org/blog' );
-					$test->write_physical_robots_txt();
+					$test->record( self::ROBOTS_FILE, false );
 				},
-				'subdirectory',
-				'notice-info',
-				"WordPress is installed in a subdirectory, so it can't serve the robots.txt for your domain.",
 			),
 		);
 	}

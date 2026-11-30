@@ -366,44 +366,19 @@ class Settings_Page {
 	}
 
 	/**
-	 * The status line under the robots.txt checkbox, or null while serving is off.
+	 * Whether /robots.txt answers with the saved file, for the line under the checkbox.
 	 *
-	 * When more than one state applies, the first in this order wins: subdirectory
-	 * install, physical file, then the lookup.
+	 * A physical robots.txt file wins over WordPress, so the saved file isn't served
+	 * while one exists. Checked first, as it needs no request.
 	 *
-	 * @return array{status: string, class: string, text: string}|null
+	 * @return bool
 	 */
-	private function saved_robots_txt_notice(): ?array {
-		$blocked_by = $this->saved_robots_txt_handler->blocked_by();
-		if ( Saved_Robots_Txt_Handler::STATUS_OFF === $blocked_by ) {
-			return null;
+	private function is_serving_saved_robots_txt(): bool {
+		if ( null !== $this->saved_robots_txt_handler->blocked_by() || $this->robots_txt_handler->has_physical_robots_txt() ) {
+			return false;
 		}
 
-		if ( Saved_Robots_Txt_Handler::STATUS_SUBDIRECTORY === $blocked_by ) {
-			$status = $blocked_by;
-		} elseif ( $this->robots_txt_handler->has_physical_robots_txt() ) {
-			$status = 'physical_file';
-		} else {
-			$status = $this->saved_robots_txt_handler->status();
-		}
-
-		$notices = array(
-			Saved_Robots_Txt_Handler::STATUS_SERVING      => array( 'notice-success', __( 'Your website is serving the robots.txt saved in Supertab Connect.', 'supertab-connect' ) ),
-			Saved_Robots_Txt_Handler::STATUS_NOT_SAVED    => array( 'notice-info', __( 'No robots.txt is saved in Supertab Connect yet, so WordPress is serving its own. Save one in the Supertab Connect Merchant Portal and your website starts serving it within a few minutes.', 'supertab-connect' ) ),
-			Saved_Robots_Txt_Handler::STATUS_UNREACHABLE_STALE => array( 'notice-warning', __( "Couldn't reach Supertab Connect. Your website is serving the last robots.txt it received.", 'supertab-connect' ) ),
-			Saved_Robots_Txt_Handler::STATUS_UNREACHABLE  => array( 'notice-warning', __( "Couldn't reach Supertab Connect, so WordPress is serving its own robots.txt.", 'supertab-connect' ) ),
-			'physical_file'                               => array( 'notice-warning', __( 'Your site has a robots.txt file stored on the server, and your website serves that file instead. Remove it to serve the robots.txt saved in Supertab Connect.', 'supertab-connect' ) ),
-			Saved_Robots_Txt_Handler::STATUS_SUBDIRECTORY => array( 'notice-info', __( "WordPress is installed in a subdirectory, so it can't serve the robots.txt for your domain.", 'supertab-connect' ) ),
-		);
-		if ( ! isset( $notices[ $status ] ) ) {
-			return null;
-		}
-
-		return array(
-			'status' => $status,
-			'class'  => $notices[ $status ][0],
-			'text'   => $notices[ $status ][1],
-		);
+		return Saved_Robots_Txt_Handler::STATUS_SERVING === $this->saved_robots_txt_handler->status();
 	}
 
 	/**
@@ -451,7 +426,7 @@ class Settings_Page {
 			'robots_txt_warning'      => $this->robots_txt_handler->needs_manual_license_directive(),
 			'other_license_urls'      => $this->robots_txt_handler->get_other_license_urls(),
 			'serve_robots_txt'        => $this->settings->is_robots_txt_serving_enabled(),
-			'saved_robots_txt_notice' => $this->saved_robots_txt_notice(),
+			'saved_robots_txt_served' => $this->is_serving_saved_robots_txt(),
 			'robots_txt_editor_url'   => $this->saved_robots_txt_handler->editor_url(),
 			'bot_protection_enabled'  => $this->settings->is_bot_protection_enabled(),
 			'analytics_enabled'       => $this->settings->is_analytics_enabled(),

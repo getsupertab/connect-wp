@@ -41,7 +41,7 @@ This allows you to:
 
 * Automatically serves your license file at /license.xml
 * Adds the License directive to your robots.txt so crawlers can find your license
-* Optionally serves the robots.txt you build in Supertab Connect
+* Optionally serves the robots.txt you build in the Supertab Connect robots.txt editor
 * Caches license XML locally for performance
 * No infrastructure changes required
 * Optional verification for connected partners via the Crawler Authentication Protocol
@@ -49,7 +49,7 @@ This allows you to:
 
 == External Services ==
 
-This plugin relies on Supertab Connect, a service operated by Supertab ([supertab.co](https://www.supertab.co/)). You need a Supertab Connect account to use it. The plugin uses the service to publish your license file, to serve your robots.txt if you turn that on, to connect your site to your Supertab Connect account and, if you turn them on, to verify license tokens and report crawler traffic. It contacts only the three Supertab Connect addresses below and no other external service. Requests from your server identify themselves with the user agent `supertab-connect-sdk-php` followed by a version number.
+This plugin relies on Supertab Connect, a service operated by Supertab ([supertab.co](https://www.supertab.co/)). You need a Supertab Connect account to use it. The plugin uses the service to publish your license file, to serve your robots.txt (opt-in), to connect your site to your Supertab Connect account and, if you turn them on, to verify license tokens and report crawler traffic. It contacts only the three Supertab Connect addresses below and no other external service. Requests from your server identify themselves with the user agent `supertab-connect-sdk-php` followed by a version number.
 
 = Supertab Connect API =
 
@@ -108,7 +108,7 @@ An RSL is a machine-readable license file that declares how crawlers and AI agen
 
 = Do I need to edit my robots.txt? =
 
-Usually not. The plugin adds a `License:` line pointing to your license.xml to the robots.txt that WordPress generates, unless it already has one. If your server has a physical robots.txt file, WordPress can't change it, so the plugin settings page shows the line to add by hand, or tells you when the file points to a different license. If you turn on "Serve robots.txt from Supertab Connect" in the plugin settings, your site serves the robots.txt you saved in Supertab Connect instead, and the License line comes from that file.
+Usually not. The plugin adds a `License:` line pointing to your license.xml to the robots.txt that WordPress generates, unless it already has one. If your server has a physical robots.txt file, WordPress can't change it, so the plugin settings page shows the line to add by hand, or tells you when the file points to a different license. If "Serve robots.txt from Supertab Connect" is enabled, your site serves the robots.txt you saved in Supertab Connect instead, and the License line comes from that file.
 
 = What is Crawler Authentication Protocol (CAP)? =
 
