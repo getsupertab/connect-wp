@@ -53,7 +53,7 @@ $supertab_connect_purged = isset( $_GET['purged'] ) && '1' === sanitize_text_fie
 	<h1><?php esc_html_e( 'Supertab Connect', 'supertab-connect' ); ?></h1>
 
 	<?php if ( $supertab_connect_show_settings ) : ?>
-		<p class="description"><?php esc_html_e( 'Publish a machine-readable license file on your website, manage how partners access your content and track licensed usage.', 'supertab-connect' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Publish a machine-readable license file on your website, track licensed usage, and see how agents and bots consume your content.', 'supertab-connect' ); ?></p>
 	<?php endif; ?>
 
 	<?php if ( null !== $supertab_connect_result_notice ) : ?>

@@ -75,7 +75,7 @@ msgid "No personal data from your site visitors is collected or transmitted. Onl
 msgstr ""
 
 #: templates/settings.php:38
-msgid "Publish a machine-readable license file on your website, manage how partners access your content and track licensed usage."
+msgid "Publish a machine-readable license file on your website, track licensed usage, and see how agents and bots consume your content."
 msgstr ""
 
 #: templates/settings.php:45
