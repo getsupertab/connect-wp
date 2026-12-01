@@ -49,11 +49,11 @@ This allows you to:
 
 == External Services ==
 
-This plugin relies on Supertab Connect, a service operated by Supertab ([supertab.co](https://www.supertab.co/)). You need a Supertab Connect account to use it. The plugin uses the service to publish your license file, to serve your robots.txt (opt-in), to connect your site to your Supertab Connect account and, if you turn them on, to verify license tokens and report crawler traffic. It contacts only the three Supertab Connect addresses below and no other external service. Requests from your server identify themselves with the user agent `supertab-connect-sdk-php` followed by a version number.
+This plugin relies on Supertab Connect, a service operated by Supertab ([supertab.co](https://www.supertab.co/)). You need a Supertab Connect account to use it. The plugin uses the service to publish your license file, connect your site to your Supertab Connect account and, if you turn them on, to verify license tokens, report crawler traffic, and serve your robots.txt. It contacts only the three Supertab Connect addresses below and no other external service. Requests from your server identify themselves with the user agent `supertab-connect-sdk-php` followed by a version number.
 
 = Supertab Connect API =
 
-Address: [https://api-connect.supertab.co](https://api-connect.supertab.co). Used for your license file, for your robots.txt, for connecting and disconnecting your site, and for checking license tokens.
+Address: [https://api-connect.supertab.co](https://api-connect.supertab.co). Used for your license file, your robots.txt, connecting and disconnecting your site, and for checking license tokens.
 
 * License file: once a Website URN is saved, when someone requests `/license.xml` on your site and no copy is cached, the plugin requests your license from the API. Only your Website URN is sent, as part of the request address. The license is cached on your site for 12 hours, and fetched again after that or after you change your credentials or purge the cache.
 * robots.txt: only when "Serve robots.txt from Supertab Connect" is turned on. When someone requests `/robots.txt` on your site, or an administrator opens the plugin settings page, and the plugin last checked more than 5 minutes ago (1 minute after a failed check), the plugin requests the robots.txt you saved in Supertab Connect from the API. Only your Website URN is sent, as part of the request address. The file is stored on your site until the next check, and checked again right away after you change your credentials, turn the setting on or off, or purge the cache.
