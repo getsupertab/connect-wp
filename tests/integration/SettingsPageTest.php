@@ -512,7 +512,7 @@ class SettingsPageTest extends WP_UnitTestCase {
 		$html = $this->render();
 
 		$this->assertMatchesRegularExpression(
-			'#<p class="description">Create and maintain your robots.txt in Supertab Connect.</p>\s*<div id="supertab-saved-robots-txt-physical-file" class="notice inline notice-warning">\s*<p>Your site has a robots.txt file stored on the server, so your website serves that file instead. Remove it to serve the robots.txt saved in the Supertab Connect Merchant Portal.</p>\s*</div>#',
+			'#<p class="description">Create and maintain your robots.txt in Supertab Connect.</p>\s*<div id="supertab-saved-robots-txt-physical-file" class="notice inline notice-warning">\s*<p>Your site has a robots.txt file stored on the server. Remove it to serve the robots.txt saved in the Supertab Connect Merchant Portal.</p>\s*</div>#',
 			$html
 		);
 		$this->assertStringNotContainsString( 'supertab-saved-robots-txt-status', $html );

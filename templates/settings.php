@@ -355,7 +355,7 @@ $supertab_connect_purged = isset( $_GET['purged'] ) && '1' === sanitize_text_fie
 		<?php else : ?>
 			<?php if ( $supertab_connect_physical_robots_blocks ) : ?>
 				<div id="supertab-saved-robots-txt-physical-file" class="notice inline notice-warning">
-					<p><?php esc_html_e( 'Your site has a robots.txt file stored on the server, so your website serves that file instead. Remove it to serve the robots.txt saved in the Supertab Connect Merchant Portal.', 'supertab-connect' ); ?></p>
+					<p><?php esc_html_e( 'Your site has a robots.txt file stored on the server. Remove it to serve the robots.txt saved in the Supertab Connect Merchant Portal.', 'supertab-connect' ); ?></p>
 				</div>
 			<?php endif; ?>
 			<p>
