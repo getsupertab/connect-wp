@@ -382,6 +382,18 @@ class Settings_Page {
 	}
 
 	/**
+	 * Whether a physical robots.txt file is all that keeps the saved file from being served.
+	 *
+	 * False while serving is off, and on a subdirectory install, which can't serve
+	 * the robots.txt for the domain whatever is in its own root.
+	 *
+	 * @return bool
+	 */
+	private function is_saved_robots_txt_blocked_by_physical_file(): bool {
+		return null === $this->saved_robots_txt_handler->blocked_by() && $this->robots_txt_handler->has_physical_robots_txt();
+	}
+
+	/**
 	 * Render the settings page.
 	 *
 	 * @return void
@@ -427,6 +439,7 @@ class Settings_Page {
 			'other_license_urls'      => $this->robots_txt_handler->get_other_license_urls(),
 			'serve_robots_txt'        => $this->settings->is_robots_txt_serving_enabled(),
 			'saved_robots_txt_served' => $this->is_serving_saved_robots_txt(),
+			'physical_robots_blocks'  => $this->is_saved_robots_txt_blocked_by_physical_file(),
 			'robots_txt_editor_url'   => $this->saved_robots_txt_handler->editor_url(),
 			'bot_protection_enabled'  => $this->settings->is_bot_protection_enabled(),
 			'analytics_enabled'       => $this->settings->is_analytics_enabled(),
