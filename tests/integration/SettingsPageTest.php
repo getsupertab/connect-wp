@@ -504,6 +504,37 @@ class SettingsPageTest extends WP_UnitTestCase {
 		);
 	}
 
+	public function test_a_physical_file_explains_why_the_saved_file_isnt_served(): void {
+		$this->robots_txt_serving_on();
+		$this->write_physical_robots_txt();
+		$this->record( self::ROBOTS_FILE, false );
+
+		$html = $this->render();
+
+		$this->assertMatchesRegularExpression(
+			'#<p class="description">Create and maintain your robots.txt in Supertab Connect.</p>\s*<div id="supertab-saved-robots-txt-physical-file" class="notice inline notice-warning">\s*<p>Your site has a robots.txt file stored on the server, so your website serves that file instead. Remove it to serve the robots.txt saved in the Supertab Connect Merchant Portal.</p>\s*</div>#',
+			$html
+		);
+		$this->assertStringNotContainsString( 'supertab-saved-robots-txt-status', $html );
+		$this->assertStringContainsString( 'Edit robots.txt in Supertab Connect', $html );
+	}
+
+	public function test_a_physical_file_needs_no_warning_while_serving_is_off(): void {
+		$this->connected_via_connect();
+		$this->write_physical_robots_txt();
+
+		$this->assertStringNotContainsString( 'supertab-saved-robots-txt-physical-file', $this->render() );
+	}
+
+	public function test_a_subdirectory_install_gets_no_physical_file_warning(): void {
+		$this->robots_txt_serving_on();
+		$this->write_physical_robots_txt();
+		$this->use_home( 'https://example.org/blog' );
+		$this->record( self::ROBOTS_FILE, false );
+
+		$this->assertStringNotContainsString( 'supertab-saved-robots-txt-physical-file', $this->render() );
+	}
+
 	/**
 	 * @return array<string, array{0: callable(self): void}>
 	 */
@@ -533,6 +564,7 @@ class SettingsPageTest extends WP_UnitTestCase {
 		$html = $this->render();
 
 		$this->assertStringNotContainsString( 'supertab-saved-robots-txt-status', $html );
+		$this->assertStringNotContainsString( 'supertab-saved-robots-txt-physical-file', $html );
 		$this->assertStringContainsString( 'Edit robots.txt in Supertab Connect', $html );
 	}
 
@@ -549,12 +581,6 @@ class SettingsPageTest extends WP_UnitTestCase {
 			),
 			'unreachable'       => array(
 				static fn( self $test ) => $test->record( null, true ),
-			),
-			'physical file'     => array(
-				static function ( self $test ): void {
-					$test->write_physical_robots_txt();
-					$test->record( self::ROBOTS_FILE, false );
-				},
 			),
 			'subdirectory'      => array(
 				static function ( self $test ): void {
