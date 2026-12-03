@@ -53,7 +53,7 @@ msgid "Documentation"
 msgstr ""
 
 #: src/admin/class-settings-page.php:313
-msgid "Supertab Connect Merchant Portal"
+msgid "Supertab Connect Dashboard"
 msgstr ""
 
 #. translators: 1: link to Supertab Connect privacy policy
