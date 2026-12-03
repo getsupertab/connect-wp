@@ -45,6 +45,7 @@ This allows you to:
 * Caches license XML locally for performance
 * No infrastructure changes required
 * Optional verification for connected partners via the Crawler Authentication Protocol
+* Optional agent and bot classification of your site's traffic, reported in your Supertab Connect account
 * Flexible control over which parts of your site are covered
 
 == External Services ==
@@ -57,16 +58,16 @@ Address: [https://api-connect.supertab.co](https://api-connect.supertab.co). Use
 
 * License file: once a Website URN is saved, when someone requests `/license.xml` on your site and no copy is cached, the plugin requests your license from the API. Only your Website URN is sent, as part of the request address. The license is cached on your site for 12 hours, and fetched again after that or after you change your credentials or purge the cache.
 * robots.txt: only when "Serve robots.txt from Supertab Connect" is turned on. When someone requests `/robots.txt` on your site, or an administrator opens the plugin settings page, and the plugin last checked more than 5 minutes ago (1 minute after a failed check), the plugin requests the robots.txt you saved in Supertab Connect from the API. Only your Website URN is sent, as part of the request address. The file is stored on your site until the next check, and checked again right away after you change your credentials, turn the setting on or off, or purge the cache.
-* Connecting your site: after an administrator approves the connection in the Supertab Connect Merchant Portal, your site sends the API one-time codes that confirm the approval, your Site Title and your site address. The API returns your Website URN and an API key, which the plugin stores in your WordPress database.
+* Connecting your site: after an administrator approves the connection in the Supertab Connect dashboard, your site sends the API one-time codes that confirm the approval, your Site Title and your site address. The API returns your Website URN and an API key, which the plugin stores in your WordPress database.
 * Disconnecting: when an administrator clicks Disconnect or deletes the plugin, an API key issued by Connect my website is sent to the API for Supertab Connect to revoke it. Keys entered by hand are never sent.
 * Checking license tokens: this happens only after an administrator enables the Crawler Authentication Protocol (CAP), which is off by default. The plugin downloads Supertab's public signing keys from the API, caches them for up to 48 hours and checks each license token on your server. For every request to the paths covered by CAP that presents a license token, the plugin then sends a usage event to the API, authenticated with your API key. The event contains the full address of the requested page (including its query string), the requester's user agent, the license ID, the result of the token check and the request headers. Cookie, authorization, API key, security token and Forwarded headers are left out, but headers that can carry IP addresses, such as X-Forwarded-For and X-Real-IP, are included.
 * Status check: once a Website URN is saved, the plugin answers requests to `/.well-known/supertab/status` for Supertab to confirm which plugin version and settings your site runs. Only a request signed by Supertab gets an answer, which contains the plugin and SDK versions, the CAP enforcement mode and whether analytics is on. To check the signature, the plugin downloads Supertab's public signing keys from the API and caches them for up to 48 hours. This download carries no information about your site or its visitors.
 
-= Supertab Connect Merchant Portal =
+= Supertab Connect dashboard =
 
 Address: [https://merchant-connect.supertab.co](https://merchant-connect.supertab.co). Used only when an administrator clicks Connect my website (or Reconnect), to sign in or create an account and approve the connection.
 
-* The administrator's browser is sent to the portal with your site address, your Site Title, an address in your WordPress admin to return to, and one-time security codes. After the administrator approves or cancels, the portal sends the browser back to that address.
+* The administrator's browser is sent to the dashboard with your site address, your Site Title, an address in your WordPress admin to return to, and one-time security codes. After the administrator approves or cancels, the dashboard sends the browser back to that address.
 
 = Supertab Connect analytics =
 

@@ -116,7 +116,7 @@ class SettingsPageTest extends WP_UnitTestCase {
 		$this->assertMatchesRegularExpression(
 			'#<ol class="supertab-steps">\s*'
 				. '<li>Sign in or create an account\.</li>\s*'
-				. '<li>Approve the connection in the Supertab Connect portal\.</li>\s*'
+				. '<li>Approve the connection in the Supertab Connect dashboard\.</li>\s*'
 				. '<li>Come back here, your site will be connected and ready\.</li>\s*'
 				. '</ol>#',
 			$html
@@ -481,7 +481,7 @@ class SettingsPageTest extends WP_UnitTestCase {
 		$arrange( $this );
 
 		$this->assertMatchesRegularExpression(
-			'#<h2>robots.txt</h2>\s*<p class="description">Create and maintain your robots.txt in Supertab Connect.</p>\s*<div id="supertab-saved-robots-txt-status" class="notice inline notice-success">\s*<p>\s*Your website is serving the robots.txt saved in the Supertab Connect Merchant Portal.\s*<a #',
+			'#<h2>robots.txt</h2>\s*<p class="description">Create and maintain your robots.txt in Supertab Connect.</p>\s*<div id="supertab-saved-robots-txt-status" class="notice inline notice-success">\s*<p>\s*Your website is serving the robots.txt saved in the Supertab Connect dashboard.\s*<a #',
 			$this->render()
 		);
 	}
@@ -512,7 +512,7 @@ class SettingsPageTest extends WP_UnitTestCase {
 		$html = $this->render();
 
 		$this->assertMatchesRegularExpression(
-			'#<p class="description">Create and maintain your robots.txt in Supertab Connect.</p>\s*<div id="supertab-saved-robots-txt-physical-file" class="notice inline notice-warning">\s*<p>Your site has a robots.txt file stored on the server. Remove it to serve the robots.txt saved in the Supertab Connect Merchant Portal.</p>\s*</div>#',
+			'#<p class="description">Create and maintain your robots.txt in Supertab Connect.</p>\s*<div id="supertab-saved-robots-txt-physical-file" class="notice inline notice-warning">\s*<p>Your site has a robots.txt file stored on the server. Remove it to serve the robots.txt saved in the Supertab Connect dashboard.</p>\s*</div>#',
 			$html
 		);
 		$this->assertStringNotContainsString( 'supertab-saved-robots-txt-status', $html );

@@ -155,7 +155,7 @@ $supertab_connect_purged = isset( $_GET['purged'] ) && '1' === sanitize_text_fie
 
 				<ol class="supertab-steps">
 					<li><?php esc_html_e( 'Sign in or create an account.', 'supertab-connect' ); ?></li>
-					<li><?php esc_html_e( 'Approve the connection in the Supertab Connect portal.', 'supertab-connect' ); ?></li>
+					<li><?php esc_html_e( 'Approve the connection in the Supertab Connect dashboard.', 'supertab-connect' ); ?></li>
 					<li><?php esc_html_e( 'Come back here, your site will be connected and ready.', 'supertab-connect' ); ?></li>
 				</ol>
 
@@ -345,7 +345,7 @@ $supertab_connect_purged = isset( $_GET['purged'] ) && '1' === sanitize_text_fie
 		<?php if ( $supertab_connect_saved_robots_served ) : ?>
 			<div id="supertab-saved-robots-txt-status" class="notice inline notice-success">
 				<p>
-					<?php esc_html_e( 'Your website is serving the robots.txt saved in the Supertab Connect Merchant Portal.', 'supertab-connect' ); ?>
+					<?php esc_html_e( 'Your website is serving the robots.txt saved in the Supertab Connect dashboard.', 'supertab-connect' ); ?>
 					<a class="supertab-external-link" href="<?php echo esc_url( $supertab_connect_robots_txt_editor_url ); ?>" target="_blank" rel="noopener noreferrer">
 						<?php // No whitespace between the text and the icon, or the link's underline runs under it. ?>
 						<?php esc_html_e( 'Go to the robots.txt editor', 'supertab-connect' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'supertab-connect' ); ?></span><span class="dashicons dashicons-external" aria-hidden="true"></span>
@@ -355,7 +355,7 @@ $supertab_connect_purged = isset( $_GET['purged'] ) && '1' === sanitize_text_fie
 		<?php else : ?>
 			<?php if ( $supertab_connect_physical_robots_blocks ) : ?>
 				<div id="supertab-saved-robots-txt-physical-file" class="notice inline notice-warning">
-					<p><?php esc_html_e( 'Your site has a robots.txt file stored on the server. Remove it to serve the robots.txt saved in the Supertab Connect Merchant Portal.', 'supertab-connect' ); ?></p>
+					<p><?php esc_html_e( 'Your site has a robots.txt file stored on the server. Remove it to serve the robots.txt saved in the Supertab Connect dashboard.', 'supertab-connect' ); ?></p>
 				</div>
 			<?php endif; ?>
 			<p>
@@ -381,7 +381,7 @@ $supertab_connect_purged = isset( $_GET['purged'] ) && '1' === sanitize_text_fie
 			</label>
 		</fieldset>
 
-		<p class="description"><?php esc_html_e( 'When checked, your website will serve the robots.txt you saved in the Supertab Connect Merchant Portal, in place of the one WordPress generates.', 'supertab-connect' ); ?></p>
+		<p class="description"><?php esc_html_e( 'When checked, your website will serve the robots.txt you saved in the Supertab Connect dashboard, in place of the one WordPress generates.', 'supertab-connect' ); ?></p>
 
 		<div class="supertab-purge-cache">
 			<h2><?php esc_html_e( 'Cache', 'supertab-connect' ); ?></h2>
