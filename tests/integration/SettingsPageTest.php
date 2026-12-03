@@ -128,7 +128,7 @@ class SettingsPageTest extends WP_UnitTestCase {
 
 		$this->assertStringNotContainsString( '<h2 class="hndle">Resources</h2>', $html );
 		$this->assertStringNotContainsString( 'Publish a machine-readable license file on your website', $html );
-		$this->assertMatchesRegularExpression( '#<ul class="supertab-onboarding__links">.*Documentation.*Supertab Connect Dashboard.*</ul>#s', $html );
+		$this->assertMatchesRegularExpression( '#<ul class="supertab-onboarding__links">.*Documentation.*Supertab Connect Merchant Portal.*</ul>#s', $html );
 	}
 
 	public function test_a_connected_site_keeps_the_intro_and_the_resources_sidebar(): void {

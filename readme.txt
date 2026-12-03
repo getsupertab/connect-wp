@@ -45,6 +45,7 @@ This allows you to:
 * Caches license XML locally for performance
 * No infrastructure changes required
 * Optional verification for connected partners via the Crawler Authentication Protocol
+* Optional agent and bot classification of your site's traffic, reported in your Supertab Connect account
 * Flexible control over which parts of your site are covered
 
 == External Services ==
@@ -98,7 +99,7 @@ All three services are provided by Supertab. The Supertab Terms of Service and P
 3. Navigate to Settings > Supertab Connect and click Connect my website. You'll sign in to Supertab Connect or create an account, then come straight back to WordPress.
 4. (Optional) Enable the Crawler Authentication Protocol.
 
-Connect my website requires a Supertab Connect account: it signs you in to yours or creates one. To set the plugin up without it, click Enter them manually under the card and paste the Website URN and Merchant API Key from the [Supertab Connect dashboard](https://merchant-connect.supertab.co/).
+Connect my website requires a Supertab Connect account: it signs you in to yours or creates one. To set the plugin up without it, click Enter them manually under the card and paste the Website URN and Merchant API Key from the [Supertab Connect Merchant Portal](https://merchant-connect.supertab.co/).
 
 == Frequently Asked Questions ==
 

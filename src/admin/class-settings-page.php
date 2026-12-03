@@ -453,7 +453,7 @@ class Settings_Page {
 				),
 				array(
 					'url'   => 'https://merchant-connect.supertab.co',
-					'label' => __( 'Supertab Connect Dashboard', 'supertab-connect' ),
+					'label' => __( 'Supertab Connect Merchant Portal', 'supertab-connect' ),
 					'icon'  => 'dashicons-external',
 				),
 			),
