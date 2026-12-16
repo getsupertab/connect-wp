@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c06061619035e91f1388235f4ca05b96",
+    "content-hash": "c8a31a7520018fa72ee313800ae17b04",
     "packages": [
         {
             "name": "firebase/php-jwt",
@@ -74,16 +74,16 @@
         },
         {
             "name": "getsupertab/connect-sdk-php",
-            "version": "v2.2.0",
+            "version": "v2.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/getsupertab/connect-sdk-php.git",
-                "reference": "dca124518600429efa646e6e4b4169aab6d059fb"
+                "reference": "3cd015aac935cd25e14bb6e1e9b2b8124c261a68"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/getsupertab/connect-sdk-php/zipball/dca124518600429efa646e6e4b4169aab6d059fb",
-                "reference": "dca124518600429efa646e6e4b4169aab6d059fb",
+                "url": "https://api.github.com/repos/getsupertab/connect-sdk-php/zipball/3cd015aac935cd25e14bb6e1e9b2b8124c261a68",
+                "reference": "3cd015aac935cd25e14bb6e1e9b2b8124c261a68",
                 "shasum": ""
             },
             "require": {
@@ -125,10 +125,9 @@
             ],
             "support": {
                 "issues": "https://github.com/getsupertab/connect-sdk-php/issues",
-                "source": "https://github.com/getsupertab/connect-sdk-php/tree/v2.2.0"
+                "source": "https://github.com/getsupertab/connect-sdk-php/tree/v2.3.0"
             },
-            "time": "2026-11-04T09:38:12+00:00",
-            "published-time": "2026-11-04T09:46:41+00:00"
+            "time": "2026-12-16T11:51:51+00:00"
         }
     ],
     "packages-dev": [
